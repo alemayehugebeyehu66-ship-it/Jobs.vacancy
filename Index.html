@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alex Academy — Jobs & Scholarships</title>
+  <meta name="description" content="Alex Academy — jobs, scholarships and career resources for Ethiopian students and professionals" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small custom styles */
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .card { background:#fff; border-radius:.5rem; box-shadow:0 8px 24px rgba(6,21,57,.06); }
+    #toast { position: fixed; left:50%; transform:translateX(-50%); bottom:28px; padding:10px 14px; border-radius:10px; background:#0b63b7; color:#fff; z-index:9999; opacity:0; transition:opacity .2s;}
+    .lang-hidden { display:none; }
+    /* small responsive sidebar trick */
+    @media (max-width: 768px) {
+      #sidebar { transform: translateX(-110%); position: fixed; z-index:60; left:0; top:0; bottom:0; width: 18rem; transition: transform .22s ease; }
+      #sidebar.open { transform: translateX(0); }
+      #overlay { display:block; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Toast -->
+  <div id="toast" aria-hidden="true"></div>
+
+  <!-- Mobile overlay for sidebar -->
+  <div id="overlay" class="hidden fixed inset-0 bg-black/40 z-40" onclick="closeSidebar()"></div>
+
+  <!-- Layout -->
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 bg-gradient-to-b from-blue-800 to-blue-700 text-white p-6 hidden md:block">
+      <div class="flex items-center gap-3 mb-6">
+        <img src="/Images/Logo.jpg" alt="Alex Academy" class="w-10 h-10 rounded-full bg-white/10 p-1">
+        <div>
+          <div class="text-xl font-bold">Alex Academy</div>
+          <div class="text-sm text-white/80">Stay Connected!</div>
+        </div>
+      </div>
+
+      <nav class="mt-4 space-y-3 text-sm">
+        <a href="#home" class="block py-2 px-3 rounded hover:bg-white/10">🏠 <span data-en>Home</span><span data-am class="lang-hidden">መነሻ</span></a>
+        <a href="#about" class="block py-2 px-3 rounded hover:bg-white/10">📘 <span data-en>About</span><span data-am class="lang-hidden">ስለ እኛ</span></a>
+        <a href="#listings" class="block py-2 px-3 rounded hover:bg-white/10">🎓 <span data-en>Jobs & Scholarships</span><span data-am class="lang-hidden">ሥራዎች እና ስብስ</span></a>
+        <a href="#resources" class="block py-2 px-3 rounded hover:bg-white/10">📚 <span data-en>Resources</span><span data-am class="lang-hidden">ሀብቶች</span></a>
+        <a href="#contact" class="block py-2 px-3 rounded hover:bg-white/10">📞 <span data-en>Contact</span><span data-am class="lang-hidden">ያግኙን</span></a>
+      </nav>
+
+      <div class="mt-auto pt-6 text-sm">
+        <button id="open-auth" class="w-full bg-yellow-400 text-blue-900 py-2 rounded font-semibold">Login / Signup</button>
+        <button id="lang-toggle" class="w-full mt-3 border border-white/20 py-2 rounded text-white">አማርኛ / EN</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 md:pl-0">
+
+      <!-- Mobile header -->
+      <header class="flex items-center justify-between bg-white p-4 md:hidden shadow-sm">
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" class="p-2 border rounded" onclick="toggleSidebar()">☰</button>
+          <div class="flex items-center gap-2">
+            <img src="/Images/Logo.jpg" alt="logo" class="w-8 h-8 rounded-full bg-blue-100 p-1">
+            <div class="text-lg font-semibold">Alex Academy</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="theme-toggle" class="p-2 border rounded" title="Toggle theme">🌓</button>
+          <button id="open-auth-mobile" class="px-3 py-1 bg-yellow-400 text-blue-900 rounded text-sm" onclick="openAuth()">Login</button>
+        </div>
+      </header>
+
+      <main class="p-6 max-w-7xl mx-auto">
+
+        <!-- Hero -->
+        <section id="home" class="mb-6">
+          <div class="card p-6 flex flex-col md:flex-row gap-6 items-center">
+            <div class="flex-1">
+              <h1 class="text-2xl md:text-3xl font-bold text-blue-800">Alex Academy</h1>
+              <p class="mt-2 text-slate-600">Jobs, Vacancy, scholarships and career resources for Ethiopian students & professionals.</p>
+              <div class="mt-4 flex gap-3">
+                <a href="#listings" class="px-4 py-2 bg-blue-700 text-white rounded">Browse Listings</a>
+                <a href="#post" class="px-4 py-2 border border-blue-700 text-blue-700 rounded">Post a Job / Scholarship</a>
+              </div>
+              <div class="mt-4">
+                <form id="newsletter-form" class="flex gap-2 max-w-md" onsubmit="return false;">
+                  <input id="newsletter-email" type="email" placeholder="Your email" class="flex-1 p-2 border rounded" required>
+                  <button id="newsletter-submit" class="px-4 bg-blue-700 text-white rounded">Subscribe</button>
+                </form>
+                <p class="text-xs text-slate-500 mt-2">We send weekly curated opportunities and tips.</p>
+              </div>
+            </div>
+
+            <div class="w-48 h-48 bg-gradient-to-tr from-blue-100 to-white rounded-lg flex items-center justify-center">
+              <!-- replace with your illustration -->
+              <svg class="w-32 h-32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="#e6f0ff"></rect>
+                <path d="M20 40 L44 40" stroke="#0b63b7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 28 L44 28" stroke="#0b63b7" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="28" cy="18" r="6" stroke="#0b63b7" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Listings (Jobs & Scholarships) -->
+        <section id="listings" class="mb-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Filters column -->
+          <aside class="lg:col-span-1 space-y-4">
+            <div class="card p-4">
+              <h3 class="font-semibold">Search & Filters</h3>
+              <form id="searchForm" class="mt-3 space-y-2" onsubmit="return false;">
+                <input id="q" placeholder="Keyword, org, title..." class="w-full p-2 border rounded" />
+                <select id="typeFilter" class="w-full p-2 border rounded">
+                  <option value="all">All listings</option>
+                  <option value="job/vacancy">Jobs/vacancy</option>
+                  <option value="scholarship">Scholarships</option>
+                  <option value="trainings">Trainings</option>
+                </select>
+                <select id="sector" class="w-full p-2 border rounded">
+                  <option value="all">All sectors</option>
+                  <option value="education">Education</option>
+                  <option value="agriculture">Agriculture</option>
+                  <option value="health">Health</option>
+                  <option value="it">IT</option>
+                  <option value="ngo">NGO</option>
+                  <option value="engineering">Engineering</option>
+                </select>
+                <input id="location" placeholder="Location (e.g., Addis Ababa)" class="w-full p-2 border rounded" />
+                <div class="flex gap-2">
+                  <button id="applyFilters" class="flex-1 bg-blue-700 text-white p-2 rounded">Apply</button>
+                  <button id="resetFilters" class="flex-1 border p-2 rounded">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card p-4">
+              <h3 class="font-semibold">Newsletter</h3>
+              <p class="text-sm text-slate-600 mt-2">Subscribe to receive curated opportunities weekly.</p>
+              <div class="mt-3">
+                <input id="newsletter-email-2" type="email" placeholder="email@example.com" class="w-full p-2 border rounded" />
+                <button id="newsletter-submit-2" class="mt-2 w-full bg-blue-700 text-white p-2 rounded">Subscribe</button>
+              </div>
+            </div>
+
+            <div class="card p-4">
+              <h3 class="font-semibold">For Employers</h3>
+              <p class="text-sm text-slate-600 mt-2">Charge a small fee for featured/pinned posts. Offer promo pricing for early adopters.</p>
+              <a href="#post" class="inline-block mt-3 px-3 py-2 bg-yellow-400 text-blue-900 rounded">Post a Listing</a>
+            </div>
+          </aside>
+
+          <!-- Listings column -->
+          <section class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold">Latest Listings</h2>
+              <div class="text-sm text-slate-500">Results: <span id="count">0</span></div>
+            </div>
+
+            <div id="listingsContainer" class="space-y-3"></div>
+
+            <div class="flex justify-center">
+              <button id="loadMore" class="px-4 py-2 border rounded">Load more</button>
+            </div>
+
+            <div class="card p-4">
+              <h3 class="font-semibold">Scholarship Highlights</h3>
+              <ul id="scholarshipHighlights" class="mt-3 space-y-2 text-sm text-slate-600"></ul>
+            </div>
+          </section>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources" class="mb-6">
+          <div class="card p-4">
+            <h2 class="text-xl font-bold mb-2">Student Resources</h2>
+            <ul class="grid md:grid-cols-2 gap-3">
+              <li class="p-3 border rounded">
+                <h4 class="font-semibold">CV Template</h4>
+                <p class="text-sm text-slate-600">Download a CV template tailored for academia & industry.</p>
+              </li>
+              <li class="p-3 border rounded">
+                <h4 class="font-semibold">Scholarship SOP Guide</h4>
+                <p class="text-sm text-slate-600">Step-by-step guide to writing a strong motivation letter.</p>
+              </li>
+              <li class="p-3 border rounded">
+                <h4 class="font-semibold">Interview checklist</h4>
+                <p class="text-sm text-slate-600">Common interview questions and how to prepare.</p>
+              </li>
+              <li class="p-3 border rounded">
+                <h4 class="font-semibold">Workshops & Webinars</h4>
+                <p class="text-sm text-slate-600">Join live sessions on scholarship applications and career skills.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Post listing form -->
+        <section id="post" class="mb-6">
+          <div class="card p-4">
+            <h2 class="text-xl font-bold mb-2">Post a Job or Scholarship (Demo)</h2>
+            <form id="postForm" class="grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="return false;">
+              <input id="postTitle" placeholder="Title (Job or Scholarship name)" class="p-2 border rounded md:col-span-2" required>
+              <select id="postType" class="p-2 border rounded">
+                <option value="job/vacancy">Job/vacancy</option>
+                <option value="scholarship">Scholarship</option>
+              </select>
+              <input id="postOrg" placeholder="Organization" class="p-2 border rounded" required>
+              <input id="postSector" placeholder="Sector (education, agriculture...)" class="p-2 border rounded" required>
+              <input id="postLocation" placeholder="Location (city/country)" class="p-2 border rounded" required>
+              <input id="postDeadline" type="date" class="p-2 border rounded" />
+              <input id="postLink" placeholder="Application link (optional)" class="p-2 border rounded md:col-span-2" />
+              <textarea id="postDesc" rows="4" placeholder="Brief description" class="p-2 border rounded md:col-span-2"></textarea>
+
+              <div class="md:col-span-2 flex gap-2">
+                <button id="submitPost" class="flex-1 bg-blue-700 text-white p-2 rounded">Submit (Demo)</button>
+                <button id="promotePost" class="flex-1 border p-2 rounded">Promote (Paid)</button>
+              </div>
+
+              <p class="text-xs text-slate-500 md:col-span-2">Note: This demo stores posts in browser memory only. To publish permanently, connect to a backend & payment gateway (Telebirr, PayPal, Stripe).</p>
+            </form>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="mb-12">
+          <div class="card p-4">
+            <h2 class="text-xl font-bold mb-2">Contact Us</h2>
+            <form id="contactForm" class="grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="return false;">
+              <input id="cname" placeholder="Full name" class="p-2 border rounded" required>
+              <input id="cemail" type="email" placeholder="Email" class="p-2 border rounded" required>
+              <input id="csubject" placeholder="Subject" class="p-2 border rounded md:col-span-2" required>
+              <textarea id="cmessage" rows="4" placeholder="Message" class="p-2 border rounded md:col-span-2" required></textarea>
+              <button id="contactSend" class="bg-blue-700 text-white p-2 rounded md:col-span-2">Send Message</button>
+            <h2 class="text-2xl font-bold text-blue- 700 mb-2">📞 Contact Us</h2>
+            <h2 class="text-2xl font-bold text-blue-700 mb-2">📞 Contact Us</h2>
+            <p class="text-white">For inquiries: <a href="mailto:alemayehugebeyehu66@gmail.com" class="text-blue-700">alemayehugebeyehu66@gmail.com</a></p>
+            <p class="text-yellow-300>Phone: <a href="tel:+251925122378" class="text-blue-700">+251 925 122 378</a></p>
+            <p class="text-gray-600">
+    💳 Telebirr: <span class="font-semibold">0925122378</span>
+  </p>
+        </section>
+        </section>
+            </form>
+          </div>
+        </section>
+
+        <!-- Footer / Social -->
+        <footer class="bg-yellow-400 text-blue-700 p-6 rounded">
+          <div class="max-w-7xl max-auto flex flex-col md:flex-col items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold">Alex Academy</div>
+              <div class="text-sm text-white/80">Job, Vacancy & scholarship information</div>
+            </div>
+
+            <div class="flex gap-4 text-white text-2xl">
+              <!-- Facebook -->
+              <a id="fbLink" href="https://web.facebook.com/profile.php?id=100064841494924" target="_blank" aria-label="Facebook" class="hover:text-yellow-300">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.6 0 0 .6 0 1.326v21.348C0 23.4.6 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.41c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116C23.4 24 24 23.4 24 22.674V1.326C24 .6 23.4 0 22.675 0"/></svg>
+              </a>
+              <!-- Telegram -->
+              <a id="tgLink" href="https://t.me/@alexacademy2112" target="_blank" aria-label="Telegram" class="hover:text-yellow-300">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9.999 15.172l-.396 5.591c.566 0 .813-.244 1.107-.537l2.651-2.544 5.495 4.021c1.007.555 1.722.262 1.997-.935l3.621-16.99c.369-1.652-.596-2.298-1.635-1.91L1.132 9.536c-1.588.624-1.567 1.523-.271 1.929l5.547 1.726 12.85-8.095c.606-.385 1.161-.172.707.213"/></svg>
+              </a>
+              <!-- Instagram -->
+              <a id="igLink" href="https://www.instagram.com/alexandergebeyehu/" target="_blank" aria-label="Instagram" class="hover:text-yellow-300">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.344 3.608 1.319.975.975 1.257 2.242 1.319 3.608.058 1.266.07 1.646.07 4.84s-.012 3.575-.07 4.84c-.062 1.366-.344 2.633-1.319 3.608-.975.975-2.242 1.257-3.608 1.319-1.266.058-1.646.07-4.84.07s-3.575-.012-4.84-.07c-1.366-.062-2.633-.344-3.608-1.319-.975-.975-1.257-2.242-1.319-3.608C2.175 15.578 2.163 15.198 2.163 12s.012-3.575.07-4.84c.062-1.366.344-2.633 1.319-3.608.975-.975 2.242-1.257 3.608-1.319C8.425 2.175 8.805 2.163 12 2.163zm0 3.324c-2.384 0-4.317 1.933-4.317 4.317s1.933 4.317 4.317 4.317 4.317-1.933 4.317-4.317-1.933-4.317-4.317-4.317zm6.406-.406c0 .796-.646 1.442-1.442 1.442s-1.442-.646-1.442-1.442.646-1.442 1.442-1.442 1.442.646 1.442 1.442z"/></svg>
+              </a>
+              <!-- TikTok -->
+              <a id="ttLink" href="www.tiktok.com/@everyonehas1question" target="_blank" aria-label="TikTok" class="hover:text-yellow-300">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.225 2.003c.222 3.417 2.215 5.517 5.346 5.731v2.962c-1.04.102-2.037-.158-3.09-.734v6.721c0 3.89-2.624 6.985-7.268 6.985-1.56 0-3.006-.46-4.211-1.247-1.206-.787-2.117-1.902-2.59-3.219a6.96 6.96 0 0 1 .445-5.514c.54-1.067 1.356-1.976 2.35-2.639 1.004-.673 2.181-1.02 3.417-1.02.295 0 .587.02.873.06v3.04a4.165 4.165 0 0 0-1.01-.106c-2.06 0-3.727 1.612-3.727 3.615 0 1.987 1.644 3.615 3.727 3.615 2.024 0 3.678-1.64 3.678-3.615V2h2.36z"/></svg>
+              </a>
+              <!-- LinkedIn -->
+              <a id="liLink" href="https://www.linkedin.com/in/alemayehu-gebeyehu-a660331b0/" target="_blank" aria-label="LinkedIn" class="hover:text-yellow-300">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452H17.21V14.98c0-1.305-.027-2.986-1.819-2.986-1.82 0-2.098 1.422-2.098 2.89v5.568H9.059V9h3.112v1.561h.045c.433-.82 1.494-1.683 3.073-1.683 3.29 0 3.896 2.164 3.896 4.977v6.597zM5.337 7.433a1.808 1.808 0 1 1 0-3.617 1.808 1.808 0 0 1 0 3.617zM6.955 20.452H3.719V9h3.236v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.207 24 24 23.226 24 22.271V1.729C24 .774 23.207 0 22.225 0z"/></svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Auth Modal (placeholder) -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white w-full max-w-md p-6 rounded shadow-lg">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold text-blue-800">Login / Signup</h3>
+        <button onclick="closeAuth()" class="text-slate-500">✖</button>
+      </div>
+      <form id="authForm" onsubmit="return false;">
+        <label class="block text-sm font-medium">Email</label>
+        <input id="authEmail" type="email" class="w-full p-2 border rounded mb-3" required>
+        <label class="block text-sm font-medium">Password</label>
+        <input id="authPass" type="password" class="w-full p-2 border rounded mb-3" required>
+        <button id="authSubmit" class="w-full bg-blue-700 text-white py-2 rounded">Login</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+/* ==========================
+   Alex Academy — Frontend JS
+   Vanilla JS, demo mode (no backend)
+   ========================== */
+(function(){
+  'use strict';
+
+  // ---------- Utility ----------
+  const $ = (s, ctx=document) => ctx.querySelector(s);
+  const $$ = (s, ctx=document) => Array.from((ctx||document).querySelectorAll(s));
+  const toastEl = $('#toast');
+  function toast(msg, t=2200){ toastEl.textContent = msg; toastEl.style.opacity='1'; setTimeout(()=> toastEl.style.opacity='0', t); }
+
+  // Simple in-memory dataset (replace with API)
+  let DATA = [
+    { id:1, type:'job', title:'Area Sales Manager - Poultry', org:'Ethio Chicken', sector:'agriculture', location:'Gedeo Zone', deadline:'2025-10-15', link:'#' },
+    { id:2, type:'scholarship', title:'Czech Government Scholarships (2026/27)', org:'Czech Embassy', sector:'education', location:'International', deadline:'2025-09-30', link:'#' },
+    { id:3, type:'job', title:'Veterinary Officer (District)', org:'District Health', sector:'health', location:'SNNPR', deadline:'2025-11-10', link:'#' },
+    { id:4, type:'scholarship', title:'Manchester Equity & Merit', org:'University of Manchester', sector:'education', location:'International', deadline:'2025-08-31', link:'#' }
+  ];
+
+  // Render helpers
+  const listingsContainer = $('#listingsContainer');
+  const countEl = $('#count');
+  const highlightsEl = $('#scholarshipHighlights');
+
+  function makeCard(item){
+    const dl = item.deadline ? new Date(item.deadline) : null;
+    const el = document.createElement('article');
+    el.className = 'card p-4';
+    el.innerHTML = `
+      <div class="flex justify-between gap-4 items-start">
+        <div>
+          <div class="text-sm text-slate-500">${item.type.toUpperCase()} • ${item.sector} • ${item.location}</div>
+          <h3 class="text-lg font-semibold text-blue-700 mt-1">${item.title}</h3>
+          <div class="text-sm text-slate-600 mt-2">${item.org}</div>
+          <p class="text-sm text-slate-500 mt-2">${item.description || ''}</p>
+          <div class="flex items-center gap-2 mt-3">
+            <a href="${item.link || '#'}" class="text-sm underline text-blue-700" target="_blank">View</a>
+            <button class="text-sm px-3 py-1 bg-yellow-400 rounded" data-save="${item.id}">Save / Apply</button>
+          </div>
+        </div>
+        <div class="text-sm text-slate-500 text-right">
+          <div>Deadline</div>
+          <div class="font-semibold">${dl ? dl.toLocaleDateString() : '—'}</div>
+        </div>
+      </div>
+    `;
+    return el;
+  }
+
+  function renderList(opts = { q:'', type:'all', sector:'all', location:'' }){
+    listingsContainer.innerHTML = '';
+    const q = (opts.q||'').toLowerCase();
+    let rs = DATA.filter(it=>{
+      if(opts.type !== 'all' && it.type !== opts.type) return false;
+      if(opts.sector !== 'all' && it.sector !== opts.sector) return false;
+      if(opts.location && !it.location.toLowerCase().includes(opts.location.toLowerCase())) return false;
+      if(q && !(`${it.title} ${it.org} ${it.sector} ${it.location}`).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    countEl.textContent = rs.length;
+    if(rs.length === 0){
+      listingsContainer.innerHTML = `<div class="p-4 text-sm text-slate-600">No results found. Try clearing filters.</div>`;
+      return;
+    }
+    rs.forEach(it => listingsContainer.appendChild(makeCard(it)));
+  }
+
+  function renderHighlights(){
+    const sch = DATA.filter(d=> d.type==='scholarship').sort((a,b)=> new Date(a.deadline) - new Date(b.deadline)).slice(0,4);
+    highlightsEl.innerHTML = sch.map(s=> `<li class="text-sm"><b>${s.title}</b> — ${new Date(s.deadline).toLocaleDateString()}</li>`).join('');
+  }
+
+  // Initial render
+  renderList();
+  renderHighlights();
+
+  // ---------- Filters ----------
+  $('#applyFilters')?.addEventListener('click', ()=>{
+    const q = $('#q').value.trim();
+    const type = $('#typeFilter').value;
+    const sector = $('#sector').value;
+    const location = $('#location').value.trim();
+    renderList({ q, type, sector, location });
+    toast('Filters applied');
+  });
+
+  $('#resetFilters')?.addEventListener('click', ()=>{
+    $('#q').value=''; $('#typeFilter').value='all'; $('#sector').value='all'; $('#location').value='';
+    renderList();
+  });
+
+  // ---------- Post Listing (demo) ----------
+  $('#submitPost')?.addEventListener('click', ()=>{
+    const title = $('#postTitle').value.trim();
+    const type = $('#postType').value;
+    const org = $('#postOrg').value.trim();
+    const sector = $('#postSector').value.trim() || 'other';
+    const location = $('#postLocation').value.trim() || 'Remote';
+    const deadline = $('#postDeadline').value || null;
+    const link = $('#postLink').value.trim() || '#';
+    const desc = $('#postDesc').value.trim();
+    if(!title || !org) { toast('Please fill title and organization'); return; }
+    const id = DATA.length + 1;
+    DATA.unshift({ id, type, title, org, sector, location, deadline, link, description: desc });
+    renderList();
+    renderHighlights();
+    toast('Listing submitted (demo). To publish permanently, integrate a backend & payment gateway.');
+    // clear form
+    $('#postForm').reset();
+  });
+
+  // Promote (paid) placeholder — opens a modal or instructions
+  $('#promotePost')?.addEventListener('click', ()=>{
+    // Here integrate Telebirr or PayPal payment flow.
+    alert('To accept payments integrate Telebirr/PayPal/Stripe backend. I can help set that up.');
+  });
+
+  // ---------- Save / Apply (demo) ----------
+  document.addEventListener('click', (e)=>{
+    if(e.target && e.target.matches('[data-save]')){
+      const id = e.target.getAttribute('data-save');
+      const item = DATA.find(d=> d.id == id);
+      if(item) { toast(`Saved / applied to: ${item.title} (demo)`); }
+    }
+  });
+
+  // ---------- Newsletter & Contact (demo) ----------
+  function subscribeNews(email){
+    // In production: send to API (Mailchimp/Sendinblue) or store in DB
+    toast('Subscribed — check your inbox (demo).');
+  }
+  $('#newsletter-submit')?.addEventListener('click', ()=>{
+    const em = $('#newsletter-email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ toast('Enter valid email'); return; }
+    subscribeNews(em); $('#newsletter-email').value='';
+  });
+  $('#newsletter-submit-2')?.addEventListener('click', ()=>{
+    const em = $('#newsletter-email-2').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ toast('Enter valid email'); return; }
+    subscribeNews(em); $('#newsletter-email-2').value='';
+  });
+
+  $('#contactSend')?.addEventListener('click', ()=>{
+    // collect fields, validate
+    const n = $('#cname').value.trim(), em = $('#cemail').value.trim(), s = $('#csubject').value.trim(), m = $('#cmessage').value.trim();
+    if(!n||!em||!s||!m){ toast('Please fill all contact fields'); return; }
+    // production: send to your backend/email service
+    toast('Message sent. Thank you!');
+    $('#contactForm').reset();
+  });
+
+  // ---------- Auth modal (demo) ----------
+  window.openAuth = function(){ $('#auth-modal').classList.remove('hidden'); }
+  window.closeAuth = function(){ $('#auth-modal').classList.add('hidden'); }
+  $('#authSubmit')?.addEventListener('click', ()=>{
+    const em = $('#authEmail').value.trim(), pw = $('#authPass').value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !pw){ toast('Enter valid credentials (demo)'); return; }
+    // production: call your auth API
+    toast('Logged in (demo).');
+    closeAuth();
+  });
+  // Mobile open
+  window.toggleSidebar = function(){
+    const sb = document.getElementById('sidebar');
+    sb.classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('hidden');
+  }
+  window.closeSidebar = function(){
+    const sb = document.getElementById('sidebar');
+    sb.classList.remove('open');
+    document.getElementById('overlay').classList.add('hidden');
+  }
+
+  // ---------- Social links: change IDs if you want to update dynamically ----------
+  // Example: document.getElementById('fbLink').href = 'https://facebook.com/yourpage';
+
+  // ---------- Theme toggle ----------
+  $('#theme-toggle')?.addEventListener('click', ()=>{
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    toast('Theme toggled');
+  });
+
+  // ---------- Language toggle (EN / AM) - simple toggle of elements with data-am/data-en ----------
+  let am=false;
+  $('#lang-toggle')?.addEventListener('click', ()=>{
+    am = !am;
+    if(am){
+      $$('[data-en]').forEach(el=> el.classList.add('lang-hidden'));
+      $$('[data-am]').forEach(el=> el.classList.remove('lang-hidden'));
+      $('#lang-toggle').textContent = 'EN / አማርኛ';
+    } else {
+      $$('[data-en]').forEach(el=> el.classList.remove('lang-hidden'));
+      $$('[data-am]').forEach(el=> el.classList.add('lang-hidden'));
+      $('#lang-toggle').textContent = 'አማርኛ / EN';
+    }
+  });
+
+  // ---------- Load more (demo) ----------
+  let page = 1;
+  $('#loadMore')?.addEventListener('click', ()=>{
+    // in production: fetch next page from API
+    page++;
+    toast('Loaded more (demo).');
+  });
+
+})();
+</script>
+<section id="scholarships" class="mb-10">
+  <h2 class="text-2xl font-bold text-blue-700 mb-4">🌍 Latest Scholarships</h2>
+  <div id="scholarship-list" class="space-y-2"></div>
+</section>
+
+<script>
+  async function loadScholarships() {
+    try {
+      const res = await fetch("http://localhost:5000/api/scholarships");
+      const scholarships = await res.json();
+
+      const list = document.getElementById("scholarship-list");
+      list.innerHTML = scholarships.map(s => `
+        <div class="bg-white shadow rounded p-4">
+          <h3 class="font-bold">${s.title}</h3>
+          <p>${s.description}</p>
+          <p><b>Deadline:</b> ${s.deadline}</p>
+          <a href="${s.link}" target="_blank" class="text-blue-600">Apply Now</a>
+        </div>
+      `).join("");
+    } catch (err) {
+      console.error("Error loading scholarships:", err);
+    }
+  }
+
+  loadScholarships();
+</script>
+
+</body>
+</html>
